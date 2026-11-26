@@ -1,61 +1,130 @@
-<html>
-<head>
-<title>Carleton University Library - Temporary downtime page</title>
-<link rel="icon" href="favicon.ico" type="image/x-icon" />
-<style type="text/css">
-body {
-font-family: "Segoe UI", "Roboto", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-line-height: 1.6;
-font-size: 100%;
-max-width: 800px;
-margin: 0 auto;
-padding: 15px;
-}
-h1 {
-border-bottom: solid #bf112b;
-}
-a {
-color: #bf112b;
-}
-</style>
-</head>
-<body>
-<h1>Carleton University MacOdrum Library</h1>
-<p>Please note that our regular website is currently down.</p>
-<h2>Contact and Help</h2>
-<ul>
-<li>Call us: <a href="tel:+1-613-520-2600x2734">613-520-2600 x2734</a></li>
-<li>Send email: <a href="mailto:LibraryServices@cunet.carleton.ca">LibraryServices@cunet.carleton.ca</a></li>
-<li><a href="https://ca.libraryh3lp.com/chat/carleton@chat.ca.libraryh3lp.com?skin=15653">Ask a Librarian chat service</a></li>
-<li>Online services status page: <a href="https://status.library.carleton.ca">https://status.library.carleton.ca</a></li>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Carleton University Library - Temporary downtime page</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body {
+                background: rgb(242, 242, 242);
+                font-family: "Segoe UI", "Roboto", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+                font-size: 1.2rem;
+                line-height: 1.6;
+                margin: 0 auto;
+                max-width: 800px;
+                padding: 15px;
+            }
 
-<h2>Using the library</h2>
-<ul>
-<li><a href="https://carletonu.libcal.com/spaces?lid=2986&gid=0&c=0">Book a group study room</a></li>
-<li><a href="https://www.google.com/search?q=macodrum+library">Library hours</a></li>
-</ul>
+            h1 {
+                border-bottom: solid #bf112b;
+            }
 
-<h2>Search</h2>
-<ul>
-<li><a href="https://ocul-crl.primo.exlibrisgroup.com/discovery/search?vid=01OCUL_CRL:CRL_DEFAULT&lang=en">Omni Search</a> (books, articles, more)</li>
-<li><a href="https://reserves.library.carleton.ca/">Ares (course reserves)</a></li>
-</ul>
+            h2 {
+                margin-bottom: 0.5rem;
+            }
 
-<h3>Popular databases</h3>
-<p>Some services might be available if connected through the Carleton VPN: <a href="https://carleton.ca/its/help-centre/remote-access/">https://carleton.ca/its/help-centre/remote-access/</a></p>
-<ul>
-<li><a href="https://search.proquest.com/ip?accountid=9894">ProQuest databases (including PsycINFO)</a></li>
-<li><a href="https://search.ebscohost.com">EBSCO databases (including Business Source Complete)</a></li>
-<li><a href="https://scholar.google.ca/scholar_settings#2">Google Scholar</a></li>
-<li><a href="https://nextcanada.westlaw.com/search/home.html?sp=CRSW_CarletonUniv">WestlawNext</a></li>
-<li><a href="https://www.jstor.org/">JSTOR</a></li>
-<li><a href="https://www.webofscience.com/wos/alldb/basic-search">Web of Science</a></li>
-<li><a href="https://proxy.library.carleton.ca/login?qurl=https://www.portal.euromonitor.com/portal">Passport</a></li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/?otool=icaculib">PubMed</a></li>
-</ul>
+            a {
+                color: #bf112b;
+            }
 
-</body>
+            form {
+                display: flex;
+            }
+
+            ul {
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            form input {
+                font-size: 1.25rem;
+                border-radius: 6px;
+                height: 3em;
+                padding: 0 15px;
+            }
+
+            form input[type="text"] {
+                flex: 1 0 auto;
+                margin-right: 15px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Carleton University MacOdrum Library</h1>
+        <p>The main Library website has been taken offline for maintenance.</p>
+        <p>You can use this page to access important Library resources and get contact information until the main
+            website is back online.</p>
+        <div class="c-omni-search-links">
+            <script>
+                function searchPrimo() {
+                    document.getElementById("primoQuery").value = "any,contains," +
+                        document.getElementById("primoQueryTemp").value.replace(/[,]/g, " ");
+                    document.forms["searchForm"].submit();
+                }
+                window.onload = function () {
+                    var input = document.getElementById("primoQueryTemp").focus();
+                }
+            </script>
+            <form name="searchForm" method="get" action="https://ocul-crl.primo.exlibrisgroup.com/discovery/search"
+                  role="search" aria-label="Search books, articles and more"
+                  onsubmit="searchPrimo()">
+                <input id="primoQueryTemp" name="q" title="search terms" type="text" autofocus=""
+                       placeholder="Find resources using Omni" size="10">
+                <input type="submit" value="Search">
+                <!-- Customizable Parameters -->
+                <input type="hidden" name="vid" value="01OCUL_CRL:CRL_DEFAULT">
+                <input type="hidden" name="tab" value="OCULDiscoveryNetworkNew">
+                <input type="hidden" name="search_scope" value="NewDiscoveryNetwork">
+                <input type="hidden" name="mode" value="basic">
+                <!-- Fixed parameters -->
+                <input type="hidden" name="displayMode" value="full">
+                <input type="hidden" name="bulkSize" value="10">
+                <input type="hidden" name="highlight" value="true">
+                <input type="hidden" name="dum" value="true">
+                <input id="primoQuery" type="hidden" name="query">
+                <input type="hidden" name="displayField" value="all">
+            </form>
+            <ul>
+                <li><a href="https://proxy.library.carleton.ca/login">Off‑campus Proxy Login</a></li>
+                <li><a
+                       href="https://ocul-crl.primo.exlibrisgroup.com/discovery/search?vid=01OCUL_CRL:CRL_DEFAULT&mode=advanced">Advanced
+                        Search</a></li>
+                <li><a
+                       href="https://ocul-crl.primo.exlibrisgroup.com/discovery/jsearch?vid=01OCUL_CRL:CRL_DEFAULT">Journals</a>
+                </li>
+            </ul>
+        </div>
+        <h2>Contact and Help</h2>
+        <ul>
+            <li>Call us: <a href="tel:+1-613-520-2600;2734">613-520-2600 x2734</a></li>
+            <li>Text: <a href="sms:+16135054245">613-505-4245</a></li>
+            <li>Email: <a href="mailto:LibraryServices@cunet.carleton.ca">LibraryServices@cunet.carleton.ca</a></li>
+            <li>Chat: <a href="https://ca.libraryh3lp.com/chat/carleton@chat.ca.libraryh3lp.com?skin=15653">Ask a Librarian chat service</a></li>
+        </ul>
+        <h2>Using the Library</h2>
+        <ul>
+            <li><a href="https://www.google.com/search?q=macodrum+library">Library hours</a></li>
+            <li><a href="https://reserves.library.carleton.ca/">Course reserves (Ares)</a></li>
+            <li><a href="https://status.library.carleton.ca">Online services status page</a></li>
+            <li><a href="https://carletonu.libcal.com/spaces?lid=2986&amp;gid=0&amp;c=0">Book group study rooms on Floors 2-5</a></li>
+            <li><a href="https://carletonu.libcal.com/spaces?lid=2986&amp;gid=0&amp;c=0">Book collaborative spaces in the Future Learning Lab on Floor 4</a></li>
+            <li>Accessible study rooms and workstations in the New Sun Joy Maclaren Adaptive Technology Centre (the JMC) may also be booked by students who have a current referral from the PMC.<br><a href="https://carletonu.libcal.com/spaces?lid=2153">Book space in the JMC</a></li>
+        </ul>
+        <h2>Popular Databases</h2>
+        <p>If the Library's proxy service is down, some databases might be available if you use Carleton's campus VPN: 
+            <a href="https://carleton.ca/its/help-centre/remote-access/">https://carleton.ca/its/help-centre/remote-access/</a>
+        </p>
+        <ul>
+            <li><a href="https://search.proquest.com/ip?accountid=9894">ProQuest databases (including PsycINFO)</a></li>
+            <li><a href="https://search.ebscohost.com">EBSCO databases (including Business Source Complete)</a></li>
+            <li><a href="https://scholar.google.ca/scholar_settings#2">Google Scholar</a></li>
+            <li><a href="https://nextcanada.westlaw.com/search/home.html?sp=CRSW_CarletonUniv">WestlawNext</a></li>
+            <li><a href="https://www.jstor.org/">JSTOR</a></li>
+            <li><a href="https://www.webofscience.com/wos/alldb/basic-search">Web of Science</a></li>
+            <li><a href="https://proxy.library.carleton.ca/login?qurl=https://www.portal.euromonitor.com/portal">Passport</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/?otool=icaculib">PubMed</a></li>
+        </ul>
+    </body>
 </html>
-
-
